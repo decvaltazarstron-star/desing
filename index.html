@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página del diseño responsivo y adaptativo.</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: greenyellow;
+        }
+
+        header {
+            background: #4CAF50;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+
+        .menu-graficas {
+            text-align: center;
+            margin: 20px;
+        }
+
+        .menu-graficas button {
+            margin: 5px;
+            padding: 10px 15px;
+            border: none;
+            background: #4CAF50;
+            color: white;
+            cursor: pointer;
+        }
+
+        .menu-graficas button:hover {
+            background: #45a049;
+        }
+
+        .seccion {
+            display: none;
+            padding: 20px;
+        }
+
+        .seccion.active {
+            display: block;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        th,
+        td {
+            border: 1px solid #333;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background: #333;
+            color: white;
+        }
+
+        .grafica-container {
+            width: 600px;
+            height: 400px;
+            margin: 20px auto;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                background-color: lightblue;
+            }
+
+            table {
+                font-size: 14px;
+            }
+
+            .grafica-container {
+                width: 90%;
+                height: 300px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                background-color: aquamarine;
+            }
+
+            table {
+                font-size: 12px;
+            }
+
+            .grafica-container {
+                width: 100%;
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Mis apps más usadas.</h1>
+    </header>
+
+    <div class="menu-graficas">
+        <button onclick="mostrarSeccion('semanal')">Resumen semanal</button>
+        <button onclick="mostrarSeccion('diario')">Detalle diario</button>
+    </div>
+
+    <!-- Sección 1: tabla semanal + barras + pastel -->
+    <div class="seccion active" id="semanal">
+        <h2>Horas totales en la semana</h2>
+        <table>
+            <tr>
+                <th>Aplicación</th>
+                <th>Horas (últimos 7 días)</th>
+            </tr>
+            <tr>
+                <td>Minecraft</td>
+                <td>0.4</td>
+            </tr>
+            <tr>
+                <td>Clash Royale</td>
+                <td>7</td>
+            </tr>
+            <tr>
+                <td>Hollow Knight</td>
+                <td>1.7</td>
+            </tr>
+            <tr>
+                <td>Discord</td>
+                <td>1.7</td>
+            </tr>
+            <tr>
+                <td>YouTube</td>
+                <td>22.8</td>
+            </tr>
+        </table>
+        <div class="grafica-container"><canvas id="barras"></canvas></div>
+        <div class="grafica-container"><canvas id="pastel"></canvas></div>
+    </div>
+
+    <!-- Sección 2: tabla diaria + línea -->
+    <div class="seccion" id="diario">
+        <h2>Horas por día</h2>
+        <table>
+            <tr>
+                <th>Día</th>
+                <th>YouTube</th>
+                <th>Clash Royale</th>
+                <th>Discord</th>
+                <th>Hollow Knight</th>
+                <th>Minecraft</th>
+            </tr>
+            <tr>
+                <td>1- Sábado</td>
+                <td>5.2</td>
+                <td>2.3</td>
+                <td>0.1</td>
+                <td>0</td>
+                <td>0</td>
+            </tr>
+            <tr>
+                <td>2- Domingo</td>
+                <td>5</td>
+                <td>2.2</td>
+                <td>0.5</td>
+                <td>0</td>
+                <td>0</td>
+            </tr>
+            <tr>
+                <td>3- Lunes</td>
+                <td>2.9</td>
+                <td>0.9</td>
+                <td>0</td>
+                <td>1.5</td>
+                <td>0</td>
+            </tr>
+            <tr>
+                <td>4- Martes</td>
+                <td>0.8</td>
+                <td>0.4</td>
+                <td>0</td>
+                <td>0.2</td>
+                <td>0</td>
+            </tr>
+            <tr>
+                <td>5- Miércoles</td>
+                <td>5.1</td>
+                <td>0</td>
+                <td>0</td>
+                <td>0</td>
+                <td>0</td>
+            </tr>
+            <tr>
+                <td>6- Jueves</td>
+                <td>2.9</td>
+                <td>0.5</td>
+                <td>1.1</td>
+                <td>0</td>
+                <td>0</td>
+            </tr>
+            <tr>
+                <td>7- Viernes</td>
+                <td>0.9</td>
+                <td>0.7</td>
+                <td>0</td>
+                <td>0</td>
+                <td>0.4</td>
+            </tr>
+        </table>
+        <div class="grafica-container"><canvas id="linea"></canvas></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        function mostrarSeccion(id) {
+            document.querySelectorAll('.seccion').forEach(div => div.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+        }
+
+        // Datos semanales
+        const labelsApps = ['Minecraft', 'Clash Royale', 'Hollow Knight', 'Discord', 'YouTube'];
+        const dataHoras = [0.4, 7, 1.7, 1.7, 22.8];
+
+        // Barras
+        new Chart(document.getElementById('barras'), {
+            type: 'bar',
+            data: { labels: labelsApps, datasets: [{ label: "Mostrar", data: dataHoras, backgroundColor: ['#4CAF50', '#2196F3', '#FF9800', '#9C27B0', '#F44336'] }] },
+            options: { responsive: true, maintainAspectRatio: false }
+        });
+
+        // Pastel
+        new Chart(document.getElementById('pastel'), {
+            type: 'pie',
+            data: { labels: labelsApps, datasets: [{ data: dataHoras, backgroundColor: ['#4CAF50', '#2196F3', '#FF9800', '#9C27B0', '#F44336'] }] },
+            options: { responsive: true, maintainAspectRatio: false }
+        });
+
+        // Datos diarios
+        const dias = ['1', '2', '3', '4', '5', '6', '7'];
+        const youtube = [5.2, 5, 2.9, 0.8, 5.1, 2.9, 0.9];
+        const clash = [2.3, 2.2, 0.9, 0.4, 0, 0.5, 0.7];
+        const discord = [0.1, 0.5, 0, 0, 0, 1.1, 0];
+        const hollow = [0, 0, 1.5, 0.2, 0, 0, 0];
+        const minecraft = [0, 0, 0, 0, 0, 0, 0.4];
+
+        // Línea
+
+        new Chart(document.getElementById('linea'), {
+            type: 'line',
+            data: {
+                labels: dias,
+                datasets: [
+                    { label: 'YouTube', data: youtube, borderColor: '#F44336', fill: false },
+                    { label: 'Clash Royale', data: clash, borderColor: '#2196F3', fill: false },
+                    { label: 'Discord', data: discord, borderColor: '#9C27B0', fill: false },
+                    { label: 'Hollow Knight', data: hollow, borderColor: '#FF9800', fill: false },
+                    { label: 'Minecraft', data: minecraft, borderColor: '#4CAF50', fill: false }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: window.innerWidth <= 720, // solo mostrar la leyenda si el ancho es 720px o menos
+                        position: 'bottom', // que aparezca abajo para que sea más cómodo en móvil
+                        labels: {
+                            usePointStyle: true // iconos pequeños en vez de cuadros grandes
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+
+    </script>
+
+</body>
+
+</html>
